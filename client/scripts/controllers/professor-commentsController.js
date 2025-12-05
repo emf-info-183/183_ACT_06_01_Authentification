@@ -26,7 +26,7 @@ export function init() {
     // Display student name
     document.getElementById("student-name").textContent = `${student.firstname} ${student.lastname}`;
 
-    // Setup event listeners
+    // Setup event listeners (admins cannot add comments)
     setupAddComment(student.pk_user);
 
     // Load existing comments
@@ -91,6 +91,13 @@ async function loadComments(studentId) {
 function setupAddComment(studentId) {
     const btnAdd = document.getElementById("btn-add-comment");
     const textarea = document.getElementById("new-comment-content");
+    const addCard = document.getElementById("add-comment-card");
+
+    // Administrators can view but cannot create comments
+    if (AppState.currentUser?.role === "administrator") {
+        addCard?.classList.add("d-none");
+        return;
+    }
 
     btnAdd.addEventListener("click", async () => {
         const content = textarea.value.trim();

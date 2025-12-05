@@ -14,7 +14,7 @@ L’application fournie est un système de gestion et de suivi des commentaires 
 
 Elle intègre déjà une logique de rôles qui illustre parfaitement les problématiques d’authentification et d’autorisation :
 
-- **Les administrateurs** peuvent gérer les comptes utilisateurs et accéder à l’ensemble des commentaires.
+- **Les administrateurs** peuvent gérer les comptes utilisateurs et accéder à l’ensemble des commentaires - ils peuvent les modifier et les effacer, mais pas ajouter de nouveaux commentaires.
 - **Les directeurs** dispose d’une vision transversale et peut consulter toutes les remarques de tous les professeurs.
 - **Les professeurs** ne voient et ne manipulent que les commentaires qu’ils ont eux-mêmes rédigés.
 - **Les élèves** n’ont accès qu’aux remarques qui les concernent personnellement.
