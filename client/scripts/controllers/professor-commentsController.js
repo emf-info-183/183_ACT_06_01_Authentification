@@ -10,7 +10,7 @@ export function init() {
     const user = AppState.currentUser;
 
     // Role verification
-    if (!user || (user.role !== "professor" && user.role !== "administrator")) {
+    if (!user || user.role !== "professor") {
         Swal.fire("Access denied", "You cannot access this page.", "error");
         return;
     }
@@ -91,13 +91,6 @@ async function loadComments(studentId) {
 function setupAddComment(studentId) {
     const btnAdd = document.getElementById("btn-add-comment");
     const textarea = document.getElementById("new-comment-content");
-    const addCard = document.getElementById("add-comment-card");
-
-    // Administrators can view but cannot create comments
-    if (AppState.currentUser?.role === "administrator") {
-        addCard?.classList.add("d-none");
-        return;
-    }
 
     btnAdd.addEventListener("click", async () => {
         const content = textarea.value.trim();
