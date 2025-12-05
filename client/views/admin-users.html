@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<div class="container mt-5">
+    <h2 class="mb-4">User Management</h2>
+
+    <!-- Create new user button -->
+    <div class="mb-3">
+        <button id="btn-create-user" class="btn btn-success">Add New User</button>
+    </div>
+
+    <!-- Search bar -->
+    <div class="input-group mb-3">
+        <input type="text" id="search-input" class="form-control" placeholder="Search a user by name or email..." />
+        <button id="btn-clear-search" class="btn btn-outline-secondary">Clear</button>
+    </div>
+
+    <!-- User table -->
+    <div class="card">
+        <div class="card-body">
+            <div id="users-empty" class="alert alert-info d-none">No users found.</div>
+
+            <table id="users-table" class="table table-striped d-none">
+                <thead>
+                    <tr>
+                        <th scope="col">Firstname</th>
+                        <th scope="col">Lastname</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Role</th>
+                        <th scope="col" style="width: 180px">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="users-body">
+                    <!-- Rows injected dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
