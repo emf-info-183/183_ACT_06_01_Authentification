@@ -21,7 +21,8 @@ CREATE TABLE t_user (
     role ENUM(
         'student',
         'professor',
-        'administrator'
+        'administrator',
+        'director'
     ) NOT NULL
 );
 
@@ -98,6 +99,16 @@ VALUES
     'admin123',
     NULL,
     'administrator'
+),
+
+-- director
+(
+    'director@monecole.ch',
+    'Dupont',
+    'Claire',
+    'director123',
+    NULL,
+    'director'
 );
 
 INSERT INTO

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<div class="container mt-5">
+    <h2 class="mb-4">All Students</h2>
+
+    <!-- Search bar -->
+    <div class="input-group mb-3">
+        <input type="text" id="search-input" class="form-control" placeholder="Search a student by name..." />
+        <button id="btn-clear-search" class="btn btn-outline-secondary">Clear</button>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div id="students-empty" class="alert alert-info d-none">No students found.</div>
+
+            <table id="students-table" class="table table-striped d-none">
+                <thead>
+                    <tr>
+                        <th scope="col">Firstname</th>
+                        <th scope="col">Lastname</th>
+                        <th scope="col">Email</th>
+                        <th scope="col" style="width: 150px">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="students-body">
+                    <!-- Rows injected by controller -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

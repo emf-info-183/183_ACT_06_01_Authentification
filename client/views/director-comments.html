@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<div class="container mt-5">
+    <!-- Student info -->
+    <h2 class="mb-4">Comments for <span id="student-name">[loading...]</span></h2>
+
+    <!-- Add comment section -->
+    <div class="card mb-4" id="add-comment-card">
+        <div class="card-body">
+            <h5 class="card-title">Add a new comment</h5>
+
+            <textarea id="new-comment-content" class="form-control mb-3" rows="3" placeholder="Write a new comment..."></textarea>
+
+            <button id="btn-add-comment" class="btn btn-success">Add Comment</button>
+        </div>
+    </div>
+
+    <!-- Comments list -->
+    <div class="card">
+        <div class="card-body">
+            <div id="comments-empty" class="alert alert-info d-none">No comments found for this student.</div>
+
+            <table id="comments-table" class="table table-striped d-none">
+                <thead>
+                    <tr>
+                        <th scope="col">Author</th>
+                        <th scope="col">Comment</th>
+                        <th scope="col">Created At</th>
+                        <th scope="col" style="width: 150px">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="comments-body">
+                    <!-- Rows injected by controller -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

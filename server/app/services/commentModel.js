@@ -20,9 +20,12 @@ const SQL_GET_ALL_COMMENTS = `
         c.professor_id,
         c.date_creation,
         p.firstname AS professor_firstname,
-        p.lastname  AS professor_lastname
+        p.lastname  AS professor_lastname,
+        s.firstname AS student_firstname,
+        s.lastname  AS student_lastname
     FROM t_comment c
     LEFT JOIN t_user p ON p.pk_user = c.professor_id
+    LEFT JOIN t_user s ON s.pk_user = c.student_id
 `;
 
 const SQL_GET_COMMENTS_BY_STUDENT = `

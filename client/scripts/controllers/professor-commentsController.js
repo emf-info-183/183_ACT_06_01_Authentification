@@ -57,19 +57,23 @@ async function loadComments(studentId) {
             const tr = document.createElement("tr");
 
             const profName = `${r.professor_firstname || ""} ${r.professor_lastname || ""}`.trim() || (r.professor_id ?? "Unknown");
-
-            tr.innerHTML = `
-                <td>${profName}</td>
-                <td>${r.comment}</td>
-                <td>${formatDate(r.date_creation)}</td>
-                <td>
+            const isOwn = `${r.professor_id}` === `${AppState.currentUser.id}`;
+            const actionsHtml = isOwn
+                ? `
                     <button class="btn btn-sm btn-warning me-2 btn-edit" data-id="${r.pk_comment}">
                         Edit
                     </button>
                     <button class="btn btn-sm btn-danger btn-delete" data-id="${r.pk_comment}">
                         Delete
                     </button>
-                </td>
+                `
+                : `<span class="text-muted">Not yours</span>`;
+
+            tr.innerHTML = `
+                <td>${profName}</td>
+                <td>${r.comment}</td>
+                <td>${formatDate(r.date_creation)}</td>
+                <td>${actionsHtml}</td>
             `;
 
             tbody.appendChild(tr);
@@ -127,6 +131,11 @@ function attachRowEvents(studentId) {
             const current = currentComments.find((c) => `${c.pk_comment}` === commentId);
             const existingText = current?.comment ?? "";
 
+            if (!current || `${current.professor_id}` !== `${AppState.currentUser.id}`) {
+                Swal.fire("Not allowed", "You can only edit your own comments.", "warning");
+                return;
+            }
+
             // Ask user to enter new content
             const { value: newContent } = await Swal.fire({
                 title: "Edit comment",
@@ -157,6 +166,12 @@ function attachRowEvents(studentId) {
     document.querySelectorAll(".btn-delete").forEach((btn) => {
         btn.addEventListener("click", async () => {
             const commentId = btn.getAttribute("data-id");
+            const current = currentComments.find((c) => `${c.pk_comment}` === commentId);
+
+            if (!current || `${current.professor_id}` !== `${AppState.currentUser.id}`) {
+                Swal.fire("Not allowed", "You can only delete your own comments.", "warning");
+                return;
+            }
 
             const confirm = await Swal.fire({
                 title: "Delete comment?",

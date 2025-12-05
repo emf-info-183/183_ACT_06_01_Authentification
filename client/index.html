@@ -37,6 +37,11 @@
                             <a class="nav-link" href="#" id="link-professor-students"> Students </a>
                         </li>
 
+                        <!-- Director menu -->
+                        <li class="nav-item d-none" id="menu-director">
+                            <a class="nav-link" href="#" id="link-director-students"> Students </a>
+                        </li>
+
                         <!-- Admin menu -->
                         <li class="nav-item d-none" id="menu-admin">
                             <a class="nav-link" href="#" id="link-admin-users"> Users </a>
@@ -75,6 +80,11 @@
             // Professor students list
             document.getElementById("link-professor-students")?.addEventListener("click", () => {
                 loadView("professor-students");
+            });
+
+            // Director students list
+            document.getElementById("link-director-students")?.addEventListener("click", () => {
+                loadView("director-students");
             });
 
             // Admin users

@@ -16,7 +16,7 @@ Elle intègre déjà une logique de rôles qui illustre parfaitement les problé
 
 - **Les administrateurs** peuvent gérer les comptes utilisateurs et accéder à l’ensemble des commentaires - ils peuvent les modifier et les effacer, mais pas ajouter de nouveaux commentaires.
 - **Les directeurs** dispose d’une vision transversale et peut consulter toutes les remarques de tous les professeurs.
-- **Les professeurs** ne voient et ne manipulent que les commentaires qu’ils ont eux-mêmes rédigés.
+- **Les professeurs** ne voient et ne manipulent que les commentaires qu’ils ont eux-mêmes rédigés. Ils peuvent, par contre, voir les commentaires de leurs collègues.
 - **Les élèves** n’ont accès qu’aux remarques qui les concernent personnellement.
 
 Cette structure met en lumière l’importance d’un contrôle d’accès précis et cohérent : chaque rôle n’a accès qu’aux informations dont il a réellement besoin. L’application est donc idéale pour illustrer les enjeux de sécurité dans un environnement multi-utilisateurs.

@@ -63,6 +63,10 @@ export async function authenticate(loginData) {
                 loadView("professor-students");
                 break;
 
+            case "director":
+                loadView("director-students");
+                break;
+
             case "administrator":
                 loadView("admin-users");
                 break;
@@ -86,17 +90,20 @@ export function updateMenu() {
     const menuProfessor = document.getElementById("menu-professor");
     const menuAdmin = document.getElementById("menu-admin");
     const menuAdminComments = document.getElementById("menu-admin-comments");
+    const menuDirector = document.getElementById("menu-director");
 
     // Hide everything first
     menuStudent?.classList.add("d-none");
     menuProfessor?.classList.add("d-none");
     menuAdmin?.classList.add("d-none");
     menuAdminComments?.classList.add("d-none");
+    menuDirector?.classList.add("d-none");
 
     if (!user) return;
 
     if (user.role === "student") menuStudent?.classList.remove("d-none");
     if (user.role === "professor") menuProfessor?.classList.remove("d-none");
+    if (user.role === "director") menuDirector?.classList.remove("d-none");
     if (user.role === "administrator") {
         menuAdmin?.classList.remove("d-none");
         menuAdminComments?.classList.remove("d-none");

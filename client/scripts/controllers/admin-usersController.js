@@ -101,6 +101,7 @@ function setupCreateUser() {
                     <option value="student">Student</option>
                     <option value="professor">Professor</option>
                     <option value="administrator">Administrator</option>
+                    <option value="director">Director</option>
                 </select>
             `,
             focusConfirm: false,
@@ -142,12 +143,13 @@ function attachRowEvents() {
                     <input id="swal-fn" class="swal2-input" placeholder="First name" value="${user.firstname || ""}">
                     <input id="swal-ln" class="swal2-input" placeholder="Last name" value="${user.lastname || ""}">
                     <input id="swal-email" class="swal2-input" placeholder="Email" value="${user.email}">
-                    <select id="swal-role" class="swal2-input">
-                        <option value="student" ${user.role === "student" ? "selected" : ""}>Student</option>
-                        <option value="professor" ${user.role === "professor" ? "selected" : ""}>Professor</option>
-                        <option value="administrator" ${user.role === "administrator" ? "selected" : ""}>Administrator</option>
-                    </select>
-                `,
+                <select id="swal-role" class="swal2-input">
+                    <option value="student" ${user.role === "student" ? "selected" : ""}>Student</option>
+                    <option value="professor" ${user.role === "professor" ? "selected" : ""}>Professor</option>
+                    <option value="administrator" ${user.role === "administrator" ? "selected" : ""}>Administrator</option>
+                    <option value="director" ${user.role === "director" ? "selected" : ""}>Director</option>
+                </select>
+            `,
                 showCancelButton: true,
                 preConfirm: () => ({
                     firstname: document.getElementById("swal-fn").value,
