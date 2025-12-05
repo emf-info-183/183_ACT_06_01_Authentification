@@ -2,6 +2,9 @@ import { AppState } from "../app.js";
 import { ApiService } from "../services/service.js";
 import { loadView } from "../app.js";
 
+// Local cache of comments for edit prefill
+let currentComments = [];
+
 // Controller for managing comments of a specific student (professor role)
 export function init() {
     const user = AppState.currentUser;
@@ -40,6 +43,7 @@ async function loadComments(studentId) {
 
     try {
         const comments = await ApiService.getCommentsByStudent(studentId);
+        currentComments = comments || [];
 
         if (!comments || comments.length === 0) {
             table.classList.add("d-none");
@@ -120,6 +124,8 @@ function attachRowEvents(studentId) {
     document.querySelectorAll(".btn-edit").forEach((btn) => {
         btn.addEventListener("click", async () => {
             const commentId = btn.getAttribute("data-id");
+            const current = currentComments.find((c) => `${c.pk_comment}` === commentId);
+            const existingText = current?.comment ?? "";
 
             // Ask user to enter new content
             const { value: newContent } = await Swal.fire({
@@ -127,6 +133,7 @@ function attachRowEvents(studentId) {
                 input: "textarea",
                 inputLabel: "New content",
                 inputPlaceholder: "Write the updated comment...",
+                inputValue: existingText,
                 inputAttributes: { "aria-label": "Type here" },
                 showCancelButton: true,
             });
@@ -137,7 +144,7 @@ function attachRowEvents(studentId) {
                 await ApiService.updateComment(commentId, {
                     comment: newContent,
                     student_id: studentId,
-                    professor_id: AppState.currentUser.id,
+                    professor_id: current?.professor_id ?? AppState.currentUser.id,
                 });
                 loadComments(studentId);
             } catch {

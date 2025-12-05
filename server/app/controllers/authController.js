@@ -17,6 +17,15 @@ exports.login = async (req, res) => {
             });
         }
 
+        // Update last connection timestamp
+        try {
+            await authModel.updateLastConnection(user.pk_user);
+            user.last_connection = new Date();
+        } catch (updateErr) {
+            console.error("Failed to update last_connection", updateErr);
+            // Continue login even if update fails
+        }
+
         // Successful login
         res.json(user);
     } catch (error) {

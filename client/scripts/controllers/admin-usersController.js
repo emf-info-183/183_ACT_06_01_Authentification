@@ -56,12 +56,15 @@ function renderUsers(users) {
 
     users.forEach((u) => {
         const userId = u.pk_user ?? u.id;
+        const lastConn = u.last_connection ? new Date(u.last_connection) : null;
+        const lastConnText = lastConn ? lastConn.toLocaleString() : "-";
         const tr = document.createElement("tr");
 
         tr.innerHTML = `
             <td>${u.firstname || ""}</td>
             <td>${u.lastname || ""}</td>
             <td>${u.email}</td>
+            <td>${lastConnText}</td>
             <td>${u.role}</td>
             <td>
                 <button class="btn btn-sm btn-warning me-2 btn-edit" data-id="${userId}">
