@@ -41,6 +41,9 @@
                         <li class="nav-item d-none" id="menu-admin">
                             <a class="nav-link" href="#" id="link-admin-users"> Users </a>
                         </li>
+                        <li class="nav-item d-none" id="menu-admin-comments">
+                            <a class="nav-link" href="#" id="link-admin-comments"> Comments </a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -77,6 +80,11 @@
             // Admin users
             document.getElementById("link-admin-users")?.addEventListener("click", () => {
                 loadView("admin-users");
+            });
+
+            // Admin comments (reuses students list/comments flow)
+            document.getElementById("link-admin-comments")?.addEventListener("click", () => {
+                loadView("professor-students");
             });
         </script>
     </body>

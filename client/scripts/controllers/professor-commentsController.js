@@ -7,7 +7,7 @@ export function init() {
     const user = AppState.currentUser;
 
     // Role verification
-    if (!user || user.role !== "professor") {
+    if (!user || (user.role !== "professor" && user.role !== "administrator")) {
         Swal.fire("Access denied", "You cannot access this page.", "error");
         return;
     }

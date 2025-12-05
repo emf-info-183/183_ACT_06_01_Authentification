@@ -6,7 +6,7 @@ export function init() {
     const user = AppState.currentUser;
 
     // Security check (client-side)
-    if (!user || user.role !== "professor") {
+    if (!user || (user.role !== "professor" && user.role !== "administrator")) {
         Swal.fire("Access denied", "You are not allowed to access this page.", "error");
         return;
     }
