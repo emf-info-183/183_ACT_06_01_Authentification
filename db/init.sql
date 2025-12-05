@@ -93,8 +93,8 @@ VALUES
 -- administrator
 (
     'admin@monecole.ch',
-    'Admin',
-    'Super',
+    'Jacquets',
+    'Pascal',
     'admin123',
     NULL,
     'administrator'
